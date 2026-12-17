@@ -86,18 +86,18 @@
   <div class="names">
     <span class="name n1">php2shell</span>
     <span class="name n2">phpAfterShell</span>
-    <span class="plus">+ every fix of <b>19 Nov 2026</b><br>that applies to PHP 5</span>
+    <span class="plus">+ every fix of <b>19 Nov</b> and <b>17 Dec 2026</b><br>that applies to PHP 5</span>
   </div>
   <div class="dists">
     <div class="dist">
       <span class="el">EL7</span>
       <div><div class="os">RHEL · CentOS · Oracle Linux · Scientific Linux 7</div>
-           <div class="pkg">php-5.4.16-48.el7.php2shell.4</div></div>
+           <div class="pkg">php-5.4.16-48.el7.php2shell.5</div></div>
     </div>
     <div class="dist">
       <span class="el">EL6</span>
       <div><div class="os">RHEL · CentOS · Oracle Linux 6</div>
-           <div class="pkg">php-5.3.3-50.el6_10.php2shell.4</div></div>
+           <div class="pkg">php-5.3.3-50.el6_10.php2shell.5</div></div>
     </div>
   </div>
   <div class="how">Rebuilt from the vendor SRPMs · <b>PHP test suite in CI</b><br>GPG-signed RPMs and repodata · rollback with <b>yum downgrade</b></div>
@@ -106,20 +106,20 @@
 <div class="win">
   <div class="tbar">
     <span class="dot" style="background:#ff5f57"></span><span class="dot" style="background:#febc2e"></span><span class="dot" style="background:#28c840"></span>
-    <span class="tname">php.spec · release 4</span>
+    <span class="tname">php.spec · release 5</span>
   </div>
-<pre><span class="c"># one patch per CVE, ported from php-src</span>
-<span class="k">Patch9001:</span> <span class="v">CVE-2026-109618/109619</span> <span class="t1">php2shell</span>
-<span class="k">Patch9002:</span> <span class="v">CVE-2026-126714</span>        <span class="t2">phpAfterShell</span>
-<span class="k">Patch9003:</span> <span class="v">CVE-2026-129496</span>        <span class="t">tz cache UAF</span>
-<span class="k">Patch9004:</span> <span class="v">CVE-2026-128064</span>        <span class="t">HTTPS:// plaintext</span>
-<span class="k">Patch9005:</span> <span class="v">CVE-2026-128090</span>        <span class="t">PHAR sig downgrade</span>
-<span class="k">Patch9006:</span> <span class="v">CVE-2026-129292</span>        <span class="t">FPM status XSS</span>
-<span class="k">Patch9007:</span> <span class="v">CVE-2026-129538</span>        <span class="t">php-cgi PATH_INFO</span>
-<span class="k">Patch9008:</span> <span class="v">CVE-2026-15353</span>         <span class="t">SOAP OOB read</span>
-<span class="k">Patch9009:</span> <span class="v">CVE-2026-129291</span>        <span class="t">FPM epoll UAF</span>
-<span class="k">Patch9010:</span> <span class="v">CVE-2026-129506</span>        <span class="t">SOAP DTD cleanup</span>
-<span class="c"># CVE-2026-115560: no upload progress since 9001</span></pre>
+<pre><span class="c"># release 5: the fixes of 17 Dec 2026, from php-src</span>
+<span class="k">Patch9011:</span> <span class="v">CVE-2026-150387</span>        <span class="t">FPM status XSS</span>
+<span class="k">Patch9012:</span> <span class="v">GH-25628</span>               <span class="t">SOAP crash, rel. 4</span>
+<span class="k">Patch9013:</span> <span class="v">CVE-2026-151055</span>        <span class="t">SOAP attr ref loop</span>
+<span class="k">Patch9014:</span> <span class="v">CVE-2026-151056</span>        <span class="t">SOAP group depth</span>
+<span class="k">Patch9015:</span> <span class="v">CVE-2026-151083</span>        <span class="t">mysqlnd (EL7)</span>
+<span class="k">Patch9016:</span> <span class="v">CVE-2024-8928</span>          <span class="t">upload temp files</span>
+<span class="k">Patch9017:</span> <span class="v">CVE-2026-128988/150185</span> <span class="t1">shell escaping</span>
+<span class="k">Patch9018:</span> <span class="v">CVE-2026-151113</span>        <span class="t1">mod_php redirect</span>
+<span class="k">Patch9019:</span> <span class="v">CVE-2026-150630</span>        <span class="t1">virtual() bailout</span>
+<span class="k">Patch9020:</span> <span class="v">CVE-2024-8928</span>          <span class="t">uploads, hard exit</span>
+<span class="c"># Patch9001-9010: releases 1-4, php2shell + 19 Nov</span></pre>
 </div>
 
 <div class="win win2">
@@ -128,13 +128,13 @@
     <span class="tname">root@el7 ~</span>
   </div>
 <pre><span class="p">#</span> yum update 'php*' &amp;&amp; ./tools/check-patched.sh
-<span class="ok">FIXED</span>       php-5.4.16-48.el7.php2shell.4
-<span class="ok">FIXED</span>       php-cli-5.4.16-48.el7.php2shell.4
-<span class="ok">FIXED</span>       php-common-5.4.16-48.el7.php2shell.4</pre>
+<span class="ok">FIXED</span>       php-5.4.16-48.el7.php2shell.5
+<span class="ok">FIXED</span>       php-cli-5.4.16-48.el7.php2shell.5
+<span class="ok">FIXED</span>       php-common-5.4.16-48.el7.php2shell.5</pre>
 </div>
 
 <div class="foot">
-  <div class="stat"><b>17 / 17</b> PHP advisories of 19 Nov 2026 reviewed · <b>10</b> apply · <b>10</b> fixed · signed yum repo</div>
+  <div class="stat"><b>32</b> PHP advisories of 19 Nov and 17 Dec 2026 reviewed · <b>19</b> apply · <b>19</b> fixed</div>
   <div class="url">github.com/alvm/php2shell-eol-backport</div>
 </div>
 </body>
