@@ -5,11 +5,11 @@
  Name: php
  Version: 5.4.16
 -Release: 48%{?dist}
-+Release: 48%{?dist}.php2shell.4
++Release: 48%{?dist}.php2shell.5
  # All files licensed under PHP version 3.01, except
  # Zend is licensed under Zend
  # TSRM is licensed under BSD
-@@ -218,6 +218,30 @@
+@@ -218,6 +218,50 @@
  Patch165: php-5.4.16-CVE-2018-5712.patch
  Patch166: php-5.4.16-CVE-2018-10547.patch
  Patch167: php-5.4.16-CVE-2019-11043.patch
@@ -37,10 +37,30 @@
 +Patch9009: php-5.4.16-48.el7-cve-2026-129291.patch
 +# release 4: CVE-2026-129506, SOAP keeps the DTD during cleanup (13a0f8c8c16)
 +Patch9010: php-5.4.16-48.el7-cve-2026-129506.patch
++# release 5: CVE-2026-150387, PHP-FPM status.html inserts values as text (9038f7cf744)
++Patch9011: php-5.4.16-48.el7-cve-2026-150387.patch
++# release 5: GH-25628, SOAP no longer takes the DTD node of release 4 for an element (7d0baa8ae03)
++Patch9012: php-5.4.16-48.el7-cve-2026-129506-dtd-element.patch
++# release 5: CVE-2026-151055, SOAP rejects a recursive attribute ref (f5c2909bb4e)
++Patch9013: php-5.4.16-48.el7-cve-2026-151055.patch
++# release 5: CVE-2026-151056, SOAP limits group / attributeGroup references (5e9f4aded30, 4c8dc6d6414)
++Patch9014: php-5.4.16-48.el7-cve-2026-151056.patch
++# release 5: CVE-2026-151083, mysqlnd checks the server greeting length (b7fee457cb1)
++Patch9015: php-5.4.16-48.el7-cve-2026-151083.patch
++# release 5: CVE-2024-8928, uploaded files removed when request startup fails (45d7350a8ad)
++Patch9016: php-5.4.16-48.el7-cve-2024-8928.patch
++# release 5: CVE-2026-128988 / CVE-2026-150185, multibyte shell escaping (ad97abde763)
++Patch9017: php-5.4.16-48.el7-cve-2026-128988.patch
++# release 5: CVE-2026-151113, mod_php defers internal redirects (0c69d112068)
++Patch9018: php-5.4.16-48.el7-cve-2026-151113.patch
++# release 5: CVE-2026-150630, mod_php stops after an include bailout (281b94760ae)
++Patch9019: php-5.4.16-48.el7-cve-2026-150630.patch
++# release 5: CVE-2024-8928, uploaded files removed before the _exit() of release 1 on memory exhaustion (45d7350a8ad)
++Patch9020: php-5.4.16-48.el7-cve-2024-8928-hard-exit.patch
  
  
  BuildRequires: bzip2-devel, curl-devel >= 7.9, gmp-devel
-@@ -806,6 +830,16 @@
+@@ -806,6 +850,26 @@
  %patch165 -p1 -b .cve5712
  %patch166 -p1 -b .cve10547
  %patch167 -p1 -b .cve11043
@@ -54,13 +74,46 @@
 +%patch9008 -p1 -b .cve15353
 +%patch9009 -p1 -b .cve129291
 +%patch9010 -p1 -b .cve129506
++%patch9011 -p1 -b .cve150387
++%patch9012 -p1 -b .gh25628
++%patch9013 -p1 -b .cve151055
++%patch9014 -p1 -b .cve151056
++%patch9015 -p1 -b .cve151083
++%patch9016 -p1 -b .cve8928
++%patch9017 -p1 -b .cve128988
++%patch9018 -p1 -b .cve151113
++%patch9019 -p1 -b .cve150630
++%patch9020 -p1 -b .cve8928exit
  
  
  # Prevent %%doc confusion over LICENSE files
-@@ -1577,6 +1611,33 @@
+@@ -1577,6 +1641,56 @@
  
  
  %changelog
++* Thu Dec 17 2026 Oleksii Molchanov <2106429+alvm@users.noreply.github.com> - 5.4.16-48.php2shell.5
++- Fix CVE-2026-151113: mod_php no longer starts a PHP request inside the
++  active one on an internal redirect, such as a PHP ErrorDocument
++  (port of php-src 0c69d112068)
++- Fix CVE-2026-150630: mod_php stops the request after a bailout in a
++  script included with virtual() or SSI (port of php-src 281b94760ae)
++- Fix CVE-2026-128988 and CVE-2026-150185: escapeshellcmd() and
++  escapeshellarg() with legacy multibyte charsets (port of php-src
++  ad97abde763)
++- Fix CVE-2024-8928: php-cgi and php-fpm remove the uploaded files when
++  the request startup fails, and every SAPI removes them before the
++  process ends on memory exhaustion (port of php-src 45d7350a8ad)
++- Fix CVE-2026-151055 and CVE-2026-151056: SOAP rejects recursive and
++  too deep schema references (port of php-src f5c2909bb4e, 5e9f4aded30,
++  4c8dc6d6414)
++- Fix CVE-2026-151083: mysqlnd checks the length of the server greeting
++  (port of php-src b7fee457cb1)
++- Fix CVE-2026-150387: the sample PHP-FPM status page inserts values as
++  text (port of php-src 9038f7cf744)
++- Fix GH-25628: release 4 crashed SoapClient on a schema with a DOCTYPE
++  named like its root element, such as XMLDSIG (port of php-src
++  7d0baa8ae03)
++
 +* Mon Nov 23 2026 Oleksii Molchanov <2106429+alvm@users.noreply.github.com> - 5.4.16-48.php2shell.4
 +- Fix CVE-2026-129291: PHP-FPM removes the events of a worker's stdio pipes
 +  before it closes them (port of php-src 13c4db29870)

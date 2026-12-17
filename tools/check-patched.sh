@@ -3,7 +3,9 @@
 # fixes (EL6 / EL7): CVE-2026-109618 / CVE-2026-109619 since .php2shell.1,
 # CVE-2026-126714 (phpAfterShell) since .php2shell.2, the other applicable issues of
 # 19 Nov 2026 (CVE-2026-129496, -128064, -128090, -129292, -129538, -15353) since .php2shell.3,
-# CVE-2026-129291 and CVE-2026-129506 since .php2shell.4.
+# CVE-2026-129291 and CVE-2026-129506 since .php2shell.4, the applicable issues of
+# 17 Dec 2026 (CVE-2026-151113, -150630, -128988, -150185, CVE-2024-8928, CVE-2026-151055,
+# -151056, -150387; -151083 on EL7) and the SOAP crash of release 4 (GH-25628) since .php2shell.5.
 #
 # Exit status: 0 = fixed (or no PHP 5.x installed), 1 = vulnerable package found,
 #              2 = fixed, but a running process still uses the old code,
@@ -13,7 +15,10 @@ outdated=0
 # CVEs fixed after release 1, in release order
 later_fixes="CVE-2026-126714:phpAfterShell CVE-2026-129496:timezone-cache CVE-2026-128064:https-case
 CVE-2026-128090:phar-signature CVE-2026-129292:fpm-status-xss CVE-2026-129538:cgi-path-info CVE-2026-15353:soap-array
-CVE-2026-129291:fpm-epoll CVE-2026-129506:soap-dtd"
+CVE-2026-129291:fpm-epoll CVE-2026-129506:soap-dtd
+CVE-2026-151113:modphp-redirect CVE-2026-150630:modphp-include CVE-2026-128988:shell-escaping
+CVE-2024-8928:upload-tmpfiles CVE-2026-151055:soap-attr-ref CVE-2026-151056:soap-group-ref
+CVE-2026-150387:fpm-status-page GH-25628:soap-dtd-crash"
 
 pkgs=$(rpm -qa --qf '%{NAME} %{VERSION}-%{RELEASE} %{SOURCERPM}\n' | awk '$3 ~ /^php-5\./')
 if [ -z "$pkgs" ]; then

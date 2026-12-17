@@ -79,6 +79,10 @@ Notes on the ports:
 
 ## Correction in release 4
 
+> **Known issue of release 4:** the CVE-2026-129506 port of release 4 makes `SoapClient` crash on a WSDL that
+> imports a schema with a DOCTYPE named like its root element (upstream GH-25628). Release 5 fixes it; see
+> [REVIEW-PHP-2026-12-17.md](REVIEW-PHP-2026-12-17.md#the-soap-crash-of-release-4-gh-25628).
+
 The first version of this review (release 3) listed CVE-2026-129291 and CVE-2026-129506 as not applicable. On 22 Nov
 2026 Red Hat fixed both in its RHEL 7 update (`php-5.4.16-48.el7_9.2`, RHSA-2026:101337), so we checked the code
 again.

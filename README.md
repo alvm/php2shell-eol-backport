@@ -4,11 +4,14 @@
 
 Unofficial backport of the official fixes for **CVE-2026-109618** and **CVE-2026-109619** ("php2shell") and,
 since release 2, **CVE-2026-126714** ("phpAfterShell") and, since releases 3 and 4, all other issues of the PHP
-security releases of 19 November 2026 that apply to PHP 5 to the end-of-life PHP packages of **Enterprise Linux 6 and 7**:
+security releases of 19 November 2026 that apply to PHP 5 and, since release 5, those of the PHP security releases of
+17 December 2026, to the end-of-life PHP packages of **Enterprise Linux 6 and 7**:
 `php-5.3.3` (RHEL / CentOS / Oracle Linux 6) and `php-5.4.16` (RHEL / CentOS / Oracle Linux / Scientific Linux 7).
 Which of these CVEs affect PHP 5 is explained in [How serious is this on PHP 5?](#how-serious-is-this-on-php-5),
 [phpAfterShell (CVE-2026-126714) and CVE-2026-115560](#phpaftershell-cve-2026-126714-and-cve-2026-115560) and
-[All advisories of 19 November 2026](#all-advisories-of-19-november-2026).
+[All advisories of 19 November 2026](#all-advisories-of-19-november-2026) and
+[docs/REVIEW-PHP-2026-12-17.md](docs/REVIEW-PHP-2026-12-17.md). The project covers these three PHP security
+releases only: the earlier PHP advisories of 2026 (May to September) are not reviewed or ported.
 
 PHP fixed php2shell on 21 Oct 2026 in 8.2.35, 8.3.36, 8.4.27 and 8.5.12, and published source backports for
 7.4, 8.0 and 8.1. Nothing was released for PHP 5. Red Hat and Oracle later shipped a fix for CVE-2026-109619 in
@@ -45,17 +48,33 @@ gives you rebuilt vendor packages with a port of the official minimal fix.
   applicable. Red Hat fixed both in its RHEL 7 update of 22 Nov 2026, so we checked the code again: we were wrong
   about CVE-2026-129291, and for CVE-2026-129506 the fix matters only when PHP loads a WSDL or schema document. See
   [the correction](docs/REVIEW-PHP-2026-11-19.md#correction-in-release-4).
+- Release 5 adds the issues of the PHP security releases of 17 December 2026 that apply to PHP 5,
+  ported from the upstream commits: CVE-2026-151113 (critical, mod_php use-after-free on internal redirects such as
+  a PHP `ErrorDocument`), CVE-2026-150630 (critical, mod_php after an aborted `virtual()` / SSI include),
+  CVE-2026-128988 and CVE-2026-150185 (critical / high, `escapeshellcmd()` / `escapeshellarg()` with legacy
+  multibyte charsets), CVE-2024-8928 (high, uploaded files left on disk by php-cgi / php-fpm), CVE-2026-151055 and
+  CVE-2026-151056 (medium, recursive SOAP schema references), CVE-2026-151083 (medium, mysqlnd, EL7 only) and
+  CVE-2026-150387 (medium, PHP-FPM sample status page). The review of all 15 advisories is in
+  [docs/REVIEW-PHP-2026-12-17.md](docs/REVIEW-PHP-2026-12-17.md).
+- **Release 4 brought a crash, and release 5 fixes it.** Our release 4 port of the CVE-2026-129506 fix (upstream
+  13a0f8c8c16) makes `SoapClient` crash on a WSDL that imports a schema with a DOCTYPE named like its root element,
+  such as the W3C XMLDSIG schema. Upstream had the same crash in PHP 8.3.37 (GH-25628) and fixed it on 19 Nov 2026
+  (7d0baa8ae03); we missed that follow-up, and our release 4 test used a DOCTYPE named `definitions`, which does not
+  trigger it. We found it while preparing release 5 and confirmed it on the release 4 packages of EL7 and EL6. If you
+  use php-soap with release 4, update to release 5. Details: [docs/REVIEW-PHP-2026-12-17.md](docs/REVIEW-PHP-2026-12-17.md#the-soap-crash-of-release-4-gh-25628).
 - The patches are made against the vendor source trees. They do not apply to the plain `php-5.4.16` /
   `php-5.3.3` release tarballs, which lack the vendor's later security fixes in the same code
   (for example CVE-2015-4024 in multipart header parsing).
 
 | Distribution | Vendor package | Fixed package from this project |
 |---|---|---|
-| RHEL / CentOS / Oracle Linux / Scientific Linux 7 | `php-5.4.16-48.el7` | `php-5.4.16-48.el7.php2shell.4` |
-| RHEL / CentOS / Oracle Linux 6 | `php-5.3.3-50.el6_10` | `php-5.3.3-50.el6_10.php2shell.4` |
+| RHEL / CentOS / Oracle Linux / Scientific Linux 7 | `php-5.4.16-48.el7` | `php-5.4.16-48.el7.php2shell.5` |
+| RHEL / CentOS / Oracle Linux 6 | `php-5.3.3-50.el6_10` | `php-5.3.3-50.el6_10.php2shell.5` |
 
 Release 1 (`.php2shell.1`) has the php2shell fix only, release 2 (`.php2shell.2`) adds phpAfterShell, release 3
-(`.php2shell.3`) the other fixes of 19 Nov 2026 except CVE-2026-129291 and CVE-2026-129506.
+(`.php2shell.3`) the other fixes of 19 Nov 2026 except CVE-2026-129291 and CVE-2026-129506, release 4
+(`.php2shell.4`) all fixes of 19 Nov 2026, release 5 (`.php2shell.5`) adds the fixes of 17 Dec 2026 and the
+SOAP crash fix (GH-25628).
 
 The release suffix sorts above the vendor package, and below vendor errata, so an official fix replaces
 this one with a normal update. This now matters on EL7: the extended support updates of Red Hat
@@ -63,7 +82,9 @@ this one with a normal update. This now matters on EL7: the extended support upd
 If your system gets updates from such a channel, `yum update` replaces them with the vendor package. As of
 23 Nov 2026, Red Hat's `php-5.4.16-48.el7_9.2` ([RHSA-2026:101337](https://access.redhat.com/errata/RHSA-2026:101337))
 fixes the issues of 19 Nov 2026 that apply to PHP 5.4, and Oracle's `php-5.4.16-48.0.1.el7` fixes only
-CVE-2026-109619.
+CVE-2026-109619. As of 17 Dec 2026, we found no vendor fix for the issues of 17 Dec 2026 on EL7 or EL6: Red Hat
+lists RHEL 7 as affected by three of them without a fix, and RHEL 6 as out of support scope
+(see [docs/ALTERNATIVES.md](docs/ALTERNATIVES.md)).
 
 ### How serious is this on PHP 5?
 
@@ -221,8 +242,8 @@ The fix follows the official minimal backport, which favours safety over gracefu
 
 - **Memory exhaustion ends the PHP process.** When a request exceeds `memory_limit` (or an allocation size
   overflows), PHP prints `Fatal error: ...` to stderr (the web server error log) and the process exits at once.
-  Apache / php-fpm start a new worker. Shutdown functions do not run, and temporary files of uploads in that
-  request are not removed — `tmpwatch` (EL6) and `systemd-tmpfiles` (EL7) clean them from `/tmp` over time.
+  Apache / php-fpm start a new worker. Shutdown functions do not run. Since release 5 the uploaded files of that request are removed before the
+  exit (CVE-2024-8928); before release 5 they were not removed — `tmpwatch` (EL6) and `systemd-tmpfiles` (EL7) clean them from `/tmp` over time.
 - **Session upload progress is disabled** (PHP 5.4; PHP 5.3 does not have it).
 - **Session files are always truncated before they are written** (release 2, phpAfterShell fix). If
   truncation fails, PHP logs
@@ -238,15 +259,37 @@ The fix follows the official minimal backport, which favours safety over gracefu
 - **Multipart requests:** only the `Content-Disposition` and `Content-Type` headers of each part are kept
   (the only ones PHP uses), and the new `php.ini` directive `max_multipart_body_parts` limits the number of
   parts (default `-1` = `max_input_vars` + `max_file_uploads`).
-- The patch adds one exported function (`zend_mm_safe_error_ex`) and changes no existing API or ABI, so
+- **A bailout in a `virtual()` or SSI include ends the request** (release 5, CVE-2026-150630). When a script
+  included with `virtual()` or an SSI include calls `exit`, throws an uncaught exception or stops with a fatal or
+  compile error, the including script does not continue, as with a plain `include`; shutdown functions still run.
+  Upstream PHP 8 lets the including script continue in some of these cases; PHP 5 cannot do that safely
+  ([details](docs/REVIEW-PHP-2026-12-17.md#php-5-difference-includes-that-bail-out-cve-2026-150630)).
+- **mod_php never starts a PHP request inside a running one** (release 5, CVE-2026-151113). An `ErrorDocument`
+  that points to a PHP script and is triggered while a PHP request runs (for example after an invalid chunked
+  request body) is served after that request has ended; output written after the response has ended is discarded.
+- **`escapeshellarg()` and `escapeshellcmd()` can return different text for non-ASCII strings** (release 5,
+  CVE-2026-128988). They put an empty quoted string `''` between a byte with the high bit set and an escaping
+  backslash or a following digit, and in multibyte locales such as GBK or GB18030 they escape a character that
+  contains an ASCII byte byte by byte. The shell reads the same values as before; only code that compares the
+  escaped text itself sees a difference (the PHP test `sapi/cli/tests/bug44564.phpt` changes, as upstream).
+- **SOAP refuses recursive and very deep schemas** (release 5, CVE-2026-151055, CVE-2026-151056). A WSDL schema
+  with recursive attribute, group or attributeGroup references, or with content models nested more than 2048
+  levels deep (groups resolved), fails with a `SOAP-ERROR` instead of crashing PHP, as in upstream PHP.
+- **The sample PHP-FPM status page `status.html`** (EL7, release 5, CVE-2026-150387) inserts the status values
+  as text. If you copied it into a document root, copy it again: the update does not replace your copy.
+- **A request that PHP cannot start** (release 5, CVE-2024-8928): php-cgi and php-fpm remove the uploaded files of
+  that request and exit without the normal request shutdown, as upstream; php-fpm starts a new worker.
+- Release 1 adds one exported function (`zend_mm_safe_error_ex`); release 5 adds an exported hook pointer
+  (`zend_on_hard_exit`) and the function `php_rfc1867_unlink_on_hard_exit`. No existing API or ABI changes, so
   extensions built for the vendor package keep working.
 
 This is a minimal mitigation of the published attack paths, not a full security update of PHP 5.
 
 ## How it was verified
 
-- Built from the vendor source RPMs (pinned SHA-256 in `build/build.sh`); the spec change is 46 added lines
-  and one changed line (`spec/*/php.spec.diff`).
+- Built from the vendor source RPMs (pinned SHA-256 in `build/build.sh`); the complete spec change of all
+  releases is in `spec/*/php.spec.diff`: the `Patch` and `%patch` lines with comments, the changelog entries,
+  and one changed line, `Release:`, which gets the `.php2shell.N` suffix.
 - The PHP test suite (`make test`, run during the RPM build) was compared with an unmodified rebuild of the
   same vendor package. The only new failures are expected:
   the session upload progress tests (feature disabled) and `tests/lang/bug45392.phpt` (the fatal error
@@ -280,9 +323,33 @@ This is a minimal mitigation of the published attack paths, not a full security 
   `catch_workers_output = yes` kept running through repeated kills of its workers, and `SoapClient` loaded a WSDL
   document with a `DOCTYPE`. These are regression checks of the changed code paths, not tests of the vulnerabilities.
 
+- Release 5 was checked in three ways, on both EL6 and EL7:
+  - **Checks of the fixed code paths.** The patched source trees were built in containers with the vendor build
+    dependencies (php-cli, php-cgi, mod_php and SOAP; php-fpm and mysqlnd on EL7; on EL6 also the thread-safe
+    mod_php) and checked with the test cases of the upstream fixes, adapted to PHP 5, and inputs of the same kind:
+    `escapeshellarg()` and `escapeshellcmd()` with the results passed to `/bin/sh` and `bash` in the GBK and GB18030
+    locales; SOAP schemas with DTDs, recursive references, deep nesting and the `DOCTYPE` of GH-25628; php-cgi
+    with an upload followed by a form field larger than `memory_limit`; mod_php in the vendor's Apache (2.4.6 on
+    EL7; 2.2.15 on EL6 with the prefork and the worker MPM) with `ErrorDocument` redirects, SSI and `virtual()`
+    includes that succeed, fail or exit. Release 5 passed all of them. With release 4 the same checks show the
+    problems: escaped strings that let the shell run another command, SOAP crashes, an upload file left behind,
+    crashed or cut-off Apache requests, and on the thread-safe EL6 build a hang at full CPU in `escapeshellarg()`
+    (CVE-2026-150185). One case shows no difference: with httpd 2.2.15 on EL6, the `ErrorDocument 400` redirect
+    after an invalid chunked request body also works with release 4.
+  - **The PHP test suite.** With all release 5 patches, `make test` has exactly the same failed tests as release 4
+    on both EL6 and EL7. The upstream fix changes the expected output of one test,
+    `sapi/cli/tests/bug44564.phpt`, and release 5 changes it in the same way.
+  - **An update in clean containers** from the vendor package to release 4 and then to release 5.
+    `tools/check-patched.sh` reported the vendor package as vulnerable, release 4 as outdated (listing the release 5
+    fixes) and release 5 as fixed. The WSDL of GH-25628 loaded with the vendor package, crashed `SoapClient` with
+    release 4 and loaded with release 5. The php-cgi upload left one file in the upload directory with the vendor
+    package and with release 4, and none with release 5.
+
 - The PHP 5.4 patch was compared with an independent port of the same fix for Amazon Linux 2's `php-5.4.16`:
   the core changes are identical. The differences are listed in [docs/ALTERNATIVES.md](docs/ALTERNATIVES.md).
-- No exploit code was written or used. Please review the patch against the upstream commit yourself.
+- No exploit code was written or used. The release 5 checks are the test cases of the upstream fixes and inputs of
+  the same kind, run against release 4 as well to confirm that they show the problem. Please review the patches
+  against the upstream commits yourself.
 
 ## Alternatives
 

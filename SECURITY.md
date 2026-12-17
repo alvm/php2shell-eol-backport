@@ -27,7 +27,8 @@ This is a volunteer project. You can expect an acknowledgement within 7 days. A 
   project fixes only CVE-2026-109618 / CVE-2026-109619 (php2shell), CVE-2026-126714 (phpAfterShell) and the
   other issues of 19 November 2026 that apply to PHP 5 (see
   [docs/REVIEW-PHP-2026-11-19.md](docs/REVIEW-PHP-2026-11-19.md)); CVE-2026-115560 is covered by the disabled
-  session upload progress. Report new PHP vulnerabilities to the
+  session upload progress. Since release 5 it also fixes the issues of 17 December 2026 that apply to PHP 5 (see
+  [docs/REVIEW-PHP-2026-12-17.md](docs/REVIEW-PHP-2026-12-17.md)). Report new PHP vulnerabilities to the
   [PHP project](https://github.com/php/php-src/security) and to your OS vendor.
 - The general risk of running an end-of-life PHP version.
 
