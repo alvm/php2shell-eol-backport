@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>php2shell-eol-backport: fixes for php2shell (CVE-2026-109618 / CVE-2026-109619) and phpAfterShell (CVE-2026-126714) on EL6 / EL7</title>
-<meta name="description" content="Unofficial fixed php-5.4.16 (RHEL, CentOS, Oracle Linux, Scientific Linux 7) and php-5.3.3 (EL6) packages for CVE-2026-109618 and CVE-2026-109619 (php2shell), CVE-2026-126714 (phpAfterShell) and CVE-2026-129496. Signed yum repository.">
+<title>php2shell-eol-backport: fixes for php2shell, phpAfterShell and the PHP advisories of November and December 2026 on EL6 / EL7</title>
+<meta name="description" content="Unofficial fixed php-5.4.16 (RHEL, CentOS, Oracle Linux, Scientific Linux 7) and php-5.3.3 (EL6) packages for CVE-2026-109618 and CVE-2026-109619 (php2shell), CVE-2026-126714 (phpAfterShell) and the PHP security advisories of 19 November and 17 December 2026 that apply to PHP 5. Signed yum repository.">
 <style>
   :root { --bg: #ffffff; --fg: #1f2328; --muted: #59636e; --code: #f6f8fa; --border: #d1d9e0; --accent: #1a7f37; color-scheme: light dark; }
   @media (prefers-color-scheme: dark) { :root { --bg: #0d1117; --fg: #e6edf3; --muted: #9198a1; --code: #161b22; --border: #3d444d; --accent: #3fb950; } }
@@ -23,15 +23,24 @@
 <body>
 <main>
 <h1>php2shell-eol-backport</h1>
-<p class="lead">Unofficial fixes for CVE-2026-109618 and CVE-2026-109619 ("php2shell"), CVE-2026-126714 ("phpAfterShell") and the other PHP vulnerabilities of 19 November 2026 that apply to PHP 5, for the end-of-life PHP packages of Enterprise Linux 6 and 7.</p>
+<p class="lead">Unofficial fixes for CVE-2026-109618 and CVE-2026-109619 ("php2shell"), CVE-2026-126714 ("phpAfterShell") and the other PHP vulnerabilities of 19 November and 17 December 2026 that apply to PHP 5, for the end-of-life PHP packages of Enterprise Linux 6 and 7.</p>
 
 <table>
   <tr><th>Distribution</th><th>Fixed package</th></tr>
-  <tr><td>RHEL / CentOS / Oracle Linux / Scientific Linux 7</td><td><code>php-5.4.16-48.el7.php2shell.4</code></td></tr>
-  <tr><td>RHEL / CentOS / Oracle Linux 6</td><td><code>php-5.3.3-50.el6_10.php2shell.4</code></td></tr>
+  <tr><td>RHEL / CentOS / Oracle Linux / Scientific Linux 7</td><td><code>php-5.4.16-48.el7.php2shell.5</code></td></tr>
+  <tr><td>RHEL / CentOS / Oracle Linux 6</td><td><code>php-5.3.3-50.el6_10.php2shell.5</code></td></tr>
 </table>
 
-<h2>What releases 3 and 4 cover</h2>
+<h2>What release 5 covers</h2>
+<p>PHP published 15 security advisories on 17 December 2026. We checked every one of them against the code of both packages:</p>
+<table>
+  <tr><th>Result for PHP 5.3 / 5.4</th><th>CVEs</th></tr>
+  <tr><td>fixed (release 5)</td><td>critical: CVE-2026-151113, CVE-2026-150630, CVE-2026-128988; high: CVE-2024-8928, CVE-2026-150185; medium: CVE-2026-151055, CVE-2026-151056, CVE-2026-150387, CVE-2026-151083 (EL7 only, EL6 has no mysqlnd)</td></tr>
+  <tr><td>not applicable: the code is not in PHP 5.3 / 5.4, or not built</td><td>CVE-2026-151070, CVE-2026-150691, CVE-2026-150739, CVE-2026-150690, CVE-2026-150728, CVE-2026-151112</td></tr>
+</table>
+<p>Release 5 also fixes a SOAP crash that release 4 brought in (GH-25628): if you use php-soap with release 4, update. The reason for each CVE is in the <a href="https://github.com/alvm/php2shell-eol-backport/blob/main/docs/REVIEW-PHP-2026-12-17.md">review of 17 December</a>.</p>
+
+<h2>What releases 2 to 4 cover</h2>
 <p>PHP published 17 security advisories on 19 November 2026. We checked every one of them against the code of both packages:</p>
 <table>
   <tr><th>Result for PHP 5.3 / 5.4</th><th>CVEs</th></tr>
